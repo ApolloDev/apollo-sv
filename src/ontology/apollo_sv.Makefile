@@ -5,11 +5,6 @@
 
 ifeq ($(IMP),true)
 
-.PHONY: mirror-bcio
-.PRECIOUS: $(MIRRORDIR)/bcio.owl
-mirror-bcio: | $(TMPDIR)
-        $(ROBOT) convert -I http://humanbehaviourchange.org/ontology/bcio.owl -o $(TMPDIR)/$@.owl
-
 $(IMPORTDIR)/bcio_import.owl: $(MIRRORDIR)/bcio.owl $(IMPORTDIR)/bcio_terms.txt \
 				$(IMPORTSEED) | all_robot_plugins
 	$(ROBOT) merge --input $< \
